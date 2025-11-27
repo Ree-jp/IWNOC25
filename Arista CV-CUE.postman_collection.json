@@ -1,0 +1,652 @@
+{
+	"info": {
+		"_postman_id": "1ed47819-b9d3-4d10-9259-9cd85fc9d88c",
+		"name": "Arista CV-CUE",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39053524",
+		"_collection_link": "https://www.postman.com/jared419/arista-wireless/collection/alea4or/arista-cv-cue?action=share&source=collection_link&creator=39053524"
+	},
+	"item": [
+		{
+			"name": "Launchpad Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"type\": \"apiKeyCredentials\",\r\n  \"keyId\": \"KEY-ATN500039-0000\",\r\n  \"keyValue\": \"61e20000516aa9ca96bbd99312345678\",\r\n  \"timeout\": 3600\r\n}\r\n"
+				},
+				"url": {
+					"raw": "https://launchpad.wifi.arista.com/rest/api/v2/session",
+					"protocol": "https",
+					"host": [
+						"launchpad",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"rest",
+						"api",
+						"v2",
+						"session"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Launchpad Logout",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "https://launchpad.wifi.arista.com/api/v2/session",
+					"protocol": "https",
+					"host": [
+						"launchpad",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"api",
+						"v2",
+						"session"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Server URL - Find",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://launchpad.wifi.arista.com/rest/api/v2/services?type=amc",
+					"protocol": "https",
+					"host": [
+						"launchpad",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"rest",
+						"api",
+						"v2",
+						"services"
+					],
+					"query": [
+						{
+							"key": "type",
+							"value": "amc"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CloudVision WiFi - Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"type\": \"apiKeyCredentials\",\r\n  \"keyId\": \"KEY-ATN500039-0000\",\r\n  \"keyValue\": \"61e20000516aa9ca96bbd99312345678\",\r\n  \"timeout\": 3600\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/session/",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"session",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Locations",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/locations",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"locations"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Adding a Single Location",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"id\": {\r\n    \"type\": \"locallocationid\",\r\n    \"id\": 0\r\n  },\r\n  \"type\": \"folderlocation\",\r\n  \"children\":[{\r\n      \"id\":{\r\n          \"type\":\"locallocationid\"\r\n  },\r\n  \"name\": \"Ohio\",\r\n  \"accessibleToUser\": true,\r\n  \"defaultLocation\": false,\r\n  \"timezoneId\": \"EST\",\r\n  \"locationTag\": \"Home\",\r\n  \"venueId\": \"TestVenueId\",\r\n  \"type\": \"folderlocation\"\r\n  }\r\n  ]\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/locations",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"locations"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Adding Multiple Locations",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"id\": {\r\n    \"type\": \"locallocationid\",\r\n    \"id\": 0\r\n  },\r\n  \"type\": \"folderlocation\",\r\n  \"children\":[{\r\n      \"id\":{\r\n          \"type\":\"locallocationid\"\r\n  },\r\n  \"name\": \"Ohio\",\r\n  \"accessibleToUser\": true,\r\n  \"defaultLocation\": false,\r\n  \"timezoneId\": \"EST\",\r\n  \"locationTag\": \"Home\",\r\n  \"venueId\": \"TestVenueId\",\r\n  \"type\": \"folderlocation\"\r\n  },\r\n  {\r\n  \"name\": \"Michigan\",\r\n  \"accessibleToUser\": true,\r\n  \"defaultLocation\": false,\r\n  \"timezoneId\": \"EST\",\r\n  \"locationTag\": \"Home\",\r\n  \"venueId\": \"TestVenueId\",\r\n  \"type\": \"folderlocation\"\r\n  }\r\n  ]\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/locations",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"locations"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Adding a Single Location with Sub-Levels",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": {\r\n        \"type\": \"locallocationid\",\r\n        \"id\": 0\r\n    },\r\n    \"type\": \"folderlocation\",    \r\n    \"children\": [{\r\n        \"id\":{\r\n            \"type\":\"locallocationid\"\r\n    },\r\n    \"name\": \"Corp\",\r\n    \"accessibleToUser\": true,\r\n    \"defaultLocation\": false,\r\n    \"timezoneId\": \"EST\",\r\n    \"locationTag\": null,\r\n    \"venueId\": \"TestVenueId\",\r\n    \"type\": \"folderlocation\",\r\n    \"children\": [\r\n        {\r\n            \"type\": \"floorlocation\",\r\n            \"id\": {\r\n                \"type\": \"locallocationid\",\r\n                \"id\": 0\r\n            },\r\n            \"name\": \"1st Floor\",\r\n            \"accessibleToUser\": true,\r\n            \"defaultLocation\": false,\r\n            \"timezoneId\": \"EST\",\r\n            \"locationTag\": null,\r\n            \"venueId\": null\r\n            },\r\n            {\r\n            \"type\": \"floorlocation\",\r\n            \"id\": {\r\n                \"type\": \"locallocationid\",\r\n                \"id\": 0\r\n            },\r\n            \"name\": \"2nd Floor\",\r\n            \"accessibleToUser\": true,\r\n            \"defaultLocation\": false,\r\n            \"timezoneId\": \"EST\",\r\n            \"locationTag\": null,\r\n            \"venueId\": null\r\n            }\r\n        ]\r\n    }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/locations",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"locations"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Adding Multiple Locations with Sub-Levels",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": {\r\n        \"type\": \"locallocationid\",\r\n        \"id\": 0\r\n    },\r\n    \"type\": \"folderlocation\",\r\n    \"children\": [{\r\n            \"id\": {\r\n                \"type\": \"locallocationid\"\r\n    },\r\n            \"name\": \"Corp\",\r\n            \"accessibleToUser\": true,\r\n            \"defaultLocation\": false,\r\n            \"timezoneId\": \"EST\",\r\n            \"locationTag\": null,\r\n            \"venueId\": null,\r\n            \"type\": \"folderlocation\",\r\n            \"children\": [\r\n                {\r\n                    \"type\": \"folderlocation\",\r\n                    \"id\": {\r\n                        \"type\": \"locallocationid\",\r\n                        \"id\": 0\r\n                    },\r\n                    \"name\": \"Site 1\",\r\n                    \"accessibleToUser\": true,\r\n                    \"defaultLocation\": false,\r\n                    \"timezoneId\": \"EST\",\r\n                    \"locationTag\": null,\r\n                    \"venueId\": null,\r\n                    \"children\": [\r\n                        {\r\n                            \"type\": \"folderlocation\",\r\n                            \"id\": {\r\n                                \"type\": \"locallocationid\",\r\n                                \"id\": 0\r\n                            },\r\n                            \"name\": \"1st Floor\",\r\n                            \"accessibleToUser\": true,\r\n                            \"defaultLocation\": false,\r\n                            \"timezoneId\": \"EST\",\r\n                            \"locationTag\": null,\r\n                            \"venueId\": null,\r\n                            \"children\": []\r\n                        },\r\n                        {\r\n                            \"type\": \"folderlocation\",\r\n                            \"id\": {\r\n                                \"type\": \"locallocationid\",\r\n                                \"id\": 0\r\n                            },\r\n                            \"name\": \"2nd Floor\",\r\n                            \"accessibleToUser\": true,\r\n                            \"defaultLocation\": false,\r\n                            \"timezoneId\": \"EST\",\r\n                            \"locationTag\": null,\r\n                            \"venueId\": null,\r\n                            \"children\": []\r\n                        }\r\n                    ]\r\n                },\r\n                {\r\n                    \"type\": \"folderlocation\",\r\n                    \"id\": {\r\n                        \"type\": \"locallocationid\",\r\n                        \"id\": 0\r\n                    },\r\n                    \"name\": \"Site 2\",\r\n                    \"accessibleToUser\": true,\r\n                    \"defaultLocation\": false,\r\n                    \"timezoneId\": \"EST\",\r\n                    \"locationTag\": null,\r\n                    \"venueId\": null,\r\n                    \"children\": [\r\n                        {\r\n                            \"type\": \"folderlocation\",\r\n                            \"id\": {\r\n                                \"type\": \"locallocationid\",\r\n                                \"id\": 0\r\n                            },\r\n                            \"name\": \"1st Floor\",\r\n                            \"accessibleToUser\": true,\r\n                            \"defaultLocation\": false,\r\n                            \"timezoneId\": \"EST\",\r\n                            \"locationTag\": null,\r\n                            \"venueId\": null,\r\n                            \"children\": []\r\n                        },\r\n                        {\r\n                            \"type\": \"folderlocation\",\r\n                            \"id\": {\r\n                                \"type\": \"locallocationid\",\r\n                                \"id\": 0\r\n                            },\r\n                            \"name\": \"2nd Floor\",\r\n                            \"accessibleToUser\": true,\r\n                            \"defaultLocation\": false,\r\n                            \"timezoneId\": \"EST\",\r\n                            \"locationTag\": null,\r\n                            \"venueId\": null,\r\n                            \"children\": []\r\n                        }\r\n                    ]\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/locations",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"locations"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Corp with 3 Multiple Locations and Sub-Levels",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": {\r\n        \"type\": \"locallocationid\",\r\n        \"id\": 0\r\n    },\r\n    \"type\": \"folderlocation\",\r\n    \"children\": [\r\n        {\r\n            \"id\": {\r\n                \"type\": \"locallocationid\"\r\n            },\r\n            \"name\": \"Corp\",\r\n            \"accessibleToUser\": true,\r\n            \"defaultLocation\": false,\r\n            \"timezoneId\": \"EST\",\r\n            \"locationTag\": null,\r\n            \"venueId\": null,\r\n            \"type\": \"folderlocation\",\r\n            \"children\": [\r\n                {\r\n                    \"type\": \"folderlocation\",\r\n                    \"id\": {\r\n                        \"type\": \"locallocationid\",\r\n                        \"id\": 0\r\n                    },\r\n                    \"name\": \"Site-A\",\r\n                    \"accessibleToUser\": true,\r\n                    \"defaultLocation\": false,\r\n                    \"timezoneId\": \"EST\",\r\n                    \"locationTag\": null,\r\n                    \"venueId\": null,\r\n                    \"children\": [\r\n                        {\r\n                            \"type\": \"folderlocation\",\r\n                            \"id\": {\r\n                                \"type\": \"locallocationid\",\r\n                                \"id\": 0\r\n                            },\r\n                            \"name\": \"1st_Floor\",\r\n                            \"accessibleToUser\": true,\r\n                            \"defaultLocation\": false,\r\n                            \"timezoneId\": \"EST\",\r\n                            \"locationTag\": null,\r\n                            \"venueId\": null,\r\n                            \"children\": []\r\n                        },\r\n                        {\r\n                            \"type\": \"folderlocation\",\r\n                            \"id\": {\r\n                                \"type\": \"locallocationid\",\r\n                                \"id\": 0\r\n                            },\r\n                            \"name\": \"2nd_Floor\",\r\n                            \"accessibleToUser\": true,\r\n                            \"defaultLocation\": false,\r\n                            \"timezoneId\": \"EST\",\r\n                            \"locationTag\": null,\r\n                            \"venueId\": null,\r\n                            \"children\": []\r\n                        },\r\n                        {\r\n                            \"type\": \"folderlocation\",\r\n                            \"id\": {\r\n                                \"type\": \"locallocationid\",\r\n                                \"id\": 0\r\n                            },\r\n                            \"name\": \"3rd_Floor\",\r\n                            \"accessibleToUser\": true,\r\n                            \"defaultLocation\": false,\r\n                            \"timezoneId\": \"EST\",\r\n                            \"locationTag\": null,\r\n                            \"venueId\": null,\r\n                            \"children\": []\r\n                        }\r\n                    ]\r\n                },\r\n                {\r\n                    \"type\": \"folderlocation\",\r\n                    \"id\": {\r\n                        \"type\": \"locallocationid\",\r\n                        \"id\": 0\r\n                    },\r\n                    \"name\": \"Site-B\",\r\n                    \"accessibleToUser\": true,\r\n                    \"defaultLocation\": false,\r\n                    \"timezoneId\": \"EST\",\r\n                    \"locationTag\": null,\r\n                    \"venueId\": null,\r\n                    \"children\": [\r\n                        {\r\n                            \"type\": \"folderlocation\",\r\n                            \"id\": {\r\n                                \"type\": \"locallocationid\",\r\n                                \"id\": 0\r\n                            },\r\n                            \"name\": \"1st_Floor\",\r\n                            \"accessibleToUser\": true,\r\n                            \"defaultLocation\": false,\r\n                            \"timezoneId\": \"EST\",\r\n                            \"locationTag\": null,\r\n                            \"venueId\": null,\r\n                            \"children\": []\r\n                        },\r\n                        {\r\n                            \"type\": \"folderlocation\",\r\n                            \"id\": {\r\n                                \"type\": \"locallocationid\",\r\n                                \"id\": 0\r\n                            },\r\n                            \"name\": \"2nd_Floor\",\r\n                            \"accessibleToUser\": true,\r\n                            \"defaultLocation\": false,\r\n                            \"timezoneId\": \"EST\",\r\n                            \"locationTag\": null,\r\n                            \"venueId\": null,\r\n                            \"children\": []\r\n                        }\r\n                    ]\r\n                },\r\n                {\r\n                    \"type\": \"folderlocation\",\r\n                    \"id\": {\r\n                        \"type\": \"locallocationid\",\r\n                        \"id\": 0\r\n                    },\r\n                    \"name\": \"Site-C\",\r\n                    \"accessibleToUser\": true,\r\n                    \"defaultLocation\": false,\r\n                    \"timezoneId\": \"EST\",\r\n                    \"locationTag\": null,\r\n                    \"venueId\": null,\r\n                    \"children\": [\r\n                        {\r\n                            \"type\": \"folderlocation\",\r\n                            \"id\": {\r\n                                \"type\": \"locallocationid\",\r\n                                \"id\": 0\r\n                            },\r\n                            \"name\": \"1st_Floor\",\r\n                            \"accessibleToUser\": true,\r\n                            \"defaultLocation\": false,\r\n                            \"timezoneId\": \"EST\",\r\n                            \"locationTag\": null,\r\n                            \"venueId\": null,\r\n                            \"children\": []\r\n                        },\r\n                        {\r\n                            \"type\": \"folderlocation\",\r\n                            \"id\": {\r\n                                \"type\": \"locallocationid\",\r\n                                \"id\": 0\r\n                            },\r\n                            \"name\": \"2nd_Floor\",\r\n                            \"accessibleToUser\": true,\r\n                            \"defaultLocation\": false,\r\n                            \"timezoneId\": \"EST\",\r\n                            \"locationTag\": null,\r\n                            \"venueId\": null,\r\n                            \"children\": []\r\n                        }\r\n                    ]\r\n                }\r\n            ]\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/locations",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"locations"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "APs in Staging Area",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/manageddevices/aps?locationid=-1",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"manageddevices",
+						"aps"
+					],
+					"query": [
+						{
+							"key": "locationid",
+							"value": "-1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Move AP to Folder",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"locationId\": {\r\n        \"type\": \"locallocationid\",\r\n        \"id\": -1\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/manageddevices/aps/30:B6:2D:64:C1:FF?macaddress=00:00:00:01:01:FF&fields=locationid",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"manageddevices",
+						"aps",
+						"30:B6:2D:64:C1:FF"
+					],
+					"query": [
+						{
+							"key": "macaddress",
+							"value": "00:00:00:01:01:FF"
+						},
+						{
+							"key": "fields",
+							"value": "locationid"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AP and SSID Device List",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/manageddevices/aps",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"manageddevices",
+						"aps"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Client List",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/clients?startindex=0&pagesize=100&locationid=0&nodeid=0",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"clients"
+					],
+					"query": [
+						{
+							"key": "startindex",
+							"value": "0"
+						},
+						{
+							"key": "pagesize",
+							"value": "100"
+						},
+						{
+							"key": "locationid",
+							"value": "0"
+						},
+						{
+							"key": "nodeid",
+							"value": "0"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "BLE Devices",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/bledevices",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"bledevices"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Applications",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/applications",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"applications"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Switches",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/switches",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"switches"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Groups",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/groups",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"groups"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Events List",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/events",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"events"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Audit Logs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/system/auditlogs",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"system",
+						"auditlogs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Version Info",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/system/version",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"system",
+						"version"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AP List",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://{{host}}.srv.wifi.arista.com/wifi/api/aps",
+					"protocol": "https",
+					"host": [
+						"{{host}}",
+						"srv",
+						"wifi",
+						"arista",
+						"com"
+					],
+					"path": [
+						"wifi",
+						"api",
+						"aps"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
